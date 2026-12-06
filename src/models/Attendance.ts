@@ -27,6 +27,7 @@ export interface IAttendance extends Document {
   pendingWage: number;
   paymentStatus: PaymentStatus;
   notes?: string;
+  attachments: Types.ObjectId[];
   clientGeneratedId?: string;
   createdBy: Types.ObjectId;
   createdAt: Date;
@@ -65,6 +66,7 @@ const attendanceSchema = new Schema<IAttendance>(
     pendingWage: { type: Number, default: 0, min: 0 },
     paymentStatus: { type: String, enum: ['unpaid', 'partially_paid', 'paid'], default: 'unpaid' },
     notes: { type: String, trim: true, maxlength: 1000 },
+    attachments: [{ type: Schema.Types.ObjectId, ref: 'Attachment' }],
     clientGeneratedId: { type: String },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
   },

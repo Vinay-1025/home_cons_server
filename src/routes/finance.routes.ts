@@ -112,6 +112,7 @@ const budgetSchema = z.object({
   allocatedAmount: z.number().min(0),
   alertThresholdPercent: z.number().min(1).max(100).default(85),
   notes: z.string().max(1000).optional(),
+  attachments: z.array(z.string()).optional(),
 });
 
 router.use(authenticate, requireProjectAccess());

@@ -7,6 +7,7 @@ export interface IBudget extends Document {
   allocatedAmount: number;
   alertThresholdPercent: number;
   notes?: string;
+  attachments: Types.ObjectId[];
   createdBy: Types.ObjectId;
   isArchived: boolean;
   createdAt: Date;
@@ -21,6 +22,7 @@ const budgetSchema = new Schema<IBudget>(
     allocatedAmount: { type: Number, required: true, min: 0 },
     alertThresholdPercent: { type: Number, default: 85, min: 1, max: 100 },
     notes: { type: String, trim: true, maxlength: 1000 },
+    attachments: [{ type: Schema.Types.ObjectId, ref: 'Attachment' }],
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     isArchived: { type: Boolean, default: false },
   },

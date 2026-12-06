@@ -29,6 +29,8 @@ const presignSchema = z.object({
     'purchase',
     'expense',
     'payment',
+    'attendance',
+    'budget',
     'document',
   ]),
   entityId: z.string().nullable().optional(),

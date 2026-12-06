@@ -9,6 +9,8 @@ export type AttachmentEntityType =
   | 'purchase'
   | 'expense'
   | 'payment'
+  | 'attendance'
+  | 'budget'
   | 'document';
 
 export type PhotoStage = 'before' | 'during' | 'after' | 'final' | 'receipt' | 'general';
@@ -55,6 +57,8 @@ const attachmentSchema = new Schema<IAttachment>(
         'purchase',
         'expense',
         'payment',
+        'attendance',
+        'budget',
         'document',
       ],
     },

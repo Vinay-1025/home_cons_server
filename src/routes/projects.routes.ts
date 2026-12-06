@@ -26,6 +26,7 @@ const createProjectSchema = z.object({
   expectedCompletionDate: z.string().optional(),
   totalBudget: z.number().min(0).default(0),
   budgetAlertThresholdPercent: z.number().min(1).max(100).default(85),
+  attachments: z.array(z.string()).optional(),
 });
 
 const updateProjectSchema = createProjectSchema.partial();

@@ -23,6 +23,7 @@ export interface IProject extends Document {
   budgetAlertThresholdPercent: number;
   ownerId: Types.ObjectId;
   members: IProjectMember[];
+  attachments: Types.ObjectId[];
   isArchived: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -56,6 +57,7 @@ const projectSchema = new Schema<IProject>(
     budgetAlertThresholdPercent: { type: Number, default: 85, min: 1, max: 100 },
     ownerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     members: { type: [projectMemberSchema], default: [] },
+    attachments: [{ type: Schema.Types.ObjectId, ref: 'Attachment' }],
     isArchived: { type: Boolean, default: false },
   },
   { timestamps: true }

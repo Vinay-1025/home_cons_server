@@ -22,6 +22,7 @@ const createSectionSchema = z.object({
   estimatedBudget: z.number().min(0).default(0),
   status: z.enum(['not_started', 'in_progress', 'on_hold', 'completed', 'archived']).optional(),
   progress: z.number().min(0).max(100).optional(),
+  attachments: z.array(z.string()).optional(),
   clientGeneratedId: z.string().optional(),
 });
 

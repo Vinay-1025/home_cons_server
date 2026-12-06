@@ -19,6 +19,7 @@ export interface IConstructionSection extends Document {
   completedAt?: Date;
   reopenedAt?: Date;
   reopenCount: number;
+  attachments: Types.ObjectId[];
   clientGeneratedId?: string;
   createdBy: Types.ObjectId;
   isArchived: boolean;
@@ -48,6 +49,7 @@ const constructionSectionSchema = new Schema<IConstructionSection>(
     completedAt: { type: Date },
     reopenedAt: { type: Date },
     reopenCount: { type: Number, default: 0, min: 0 },
+    attachments: [{ type: Schema.Types.ObjectId, ref: 'Attachment' }],
     clientGeneratedId: { type: String },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     isArchived: { type: Boolean, default: false },

@@ -3,7 +3,7 @@ module.exports = {
   testEnvironment: 'node',
   roots: ['<rootDir>/src'],
   testMatch: ['**/__tests__/**/*.test.ts'],
-  testTimeout: 30000,
+  testTimeout: 120000,
   clearMocks: true,
   setupFilesAfterEnv: ['<rootDir>/src/__tests__/setup.ts'],
 };

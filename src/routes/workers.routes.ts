@@ -31,6 +31,7 @@ const attendanceSchema = z.object({
   overrideWage: z.number().min(0).optional(),
   overrideReason: z.string().max(500).optional(),
   notes: z.string().max(1000).optional(),
+  attachments: z.array(z.string()).optional(),
   clientGeneratedId: z.string().optional(),
 });
 
@@ -220,6 +221,7 @@ router.post(
       pendingWage: finalWage,
       paymentStatus: finalWage === 0 ? 'paid' : 'unpaid',
       notes: req.body.notes,
+      attachments: req.body.attachments ?? [],
       clientGeneratedId: req.body.clientGeneratedId,
       createdBy: req.user!.id,
     });
