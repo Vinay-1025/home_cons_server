@@ -44,6 +44,9 @@ export type EnvConfig = z.infer<typeof envSchema>;
 
 export function loadEnv(overrides?: Partial<Record<string, string>>): EnvConfig {
   const source = { ...process.env, ...overrides };
+  if (!source.APP_BASE_URL && source.RENDER_EXTERNAL_URL) {
+    source.APP_BASE_URL = source.RENDER_EXTERNAL_URL;
+  }
   if (source.NODE_ENV === 'test') {
     source.MONGODB_URI = source.MONGODB_URI || 'mongodb://127.0.0.1:27017/house_construction_test';
     source.JWT_ACCESS_SECRET = source.JWT_ACCESS_SECRET || 'test-access-secret-key-min-32-chars!!';
