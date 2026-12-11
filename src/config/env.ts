@@ -48,11 +48,11 @@ export function loadEnv(overrides?: Partial<Record<string, string>>): EnvConfig 
     source.APP_BASE_URL = source.RENDER_EXTERNAL_URL;
   }
   if (source.NODE_ENV === 'test') {
-    source.MONGODB_URI = source.MONGODB_URI || 'mongodb://127.0.0.1:27017/house_construction_test';
-    source.JWT_ACCESS_SECRET = source.JWT_ACCESS_SECRET || 'test-access-secret-key-min-32-chars!!';
-    source.JWT_REFRESH_SECRET = source.JWT_REFRESH_SECRET || 'test-refresh-secret-key-min-32-chars!!';
-    source.STORAGE_PROVIDER = source.STORAGE_PROVIDER || 'local-dev';
-    source.LOG_LEVEL = source.LOG_LEVEL || 'silent';
+    source.MONGODB_URI = overrides?.MONGODB_URI || 'mongodb://127.0.0.1:27017/house_construction_test';
+    source.JWT_ACCESS_SECRET = overrides?.JWT_ACCESS_SECRET || 'test-access-secret-key-min-32-chars!!';
+    source.JWT_REFRESH_SECRET = overrides?.JWT_REFRESH_SECRET || 'test-refresh-secret-key-min-32-chars!!';
+    source.STORAGE_PROVIDER = overrides?.STORAGE_PROVIDER || 'local-dev';
+    source.LOG_LEVEL = overrides?.LOG_LEVEL || 'silent';
   }
   const parsed = envSchema.safeParse(source);
   if (!parsed.success) {

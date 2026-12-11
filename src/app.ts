@@ -54,6 +54,16 @@ export function createApp() {
     );
   }
 
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'BuildLedger House Construction API',
+      status: 'ok',
+      health: '/health',
+      apiPrefix: env.API_PREFIX,
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.json({ success: true, status: 'ok', timestamp: new Date().toISOString() });
   });
