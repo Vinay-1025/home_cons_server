@@ -5,6 +5,7 @@ import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import { ApiError } from './utils/errors';
 import authRoutes from './routes/auth.routes';
 import financeRoutes from './routes/finance.routes';
 import insightsRoutes from './routes/insights.routes';
@@ -14,6 +15,20 @@ import sectionsRoutes from './routes/sections.routes';
 import storageRoutes from './routes/storage.routes';
 import workRoutes from './routes/work.routes';
 import workersRoutes from './routes/workers.routes';
+
+export function isOriginAllowed(origin: string | undefined, allowedList: string[]): boolean {
+  // Native mobile apps (Android/iOS/Expo Go) do not send a browser Origin header
+  if (!origin || origin === 'null') return true;
+  if (allowedList.includes('*')) return true;
+  for (const pattern of allowedList) {
+    if (pattern === origin) return true;
+    if (pattern.includes('*')) {
+      const escaped: string = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+      if (new RegExp(`^${escaped}$`).test(origin)) return true;
+    }
+  }
+  return false;
+}
 
 export function createApp() {
   const app = express();
@@ -28,12 +43,11 @@ export function createApp() {
   app.use(
     cors({
       origin: (origin, callback) => {
-        // Allow native mobile apps (no Origin header) and configured web origins
-        if (!origin || allowedOrigins.includes(origin) || env.NODE_ENV === 'test') {
+        if (env.NODE_ENV === 'test' || isOriginAllowed(origin, allowedOrigins)) {
           callback(null, true);
           return;
         }
-        callback(new Error('Origin not allowed by CORS'));
+        callback(new ApiError(403, `Origin not allowed by CORS: ${origin}`, 'CORS_NOT_ALLOWED'));
       },
       credentials: true,
     })

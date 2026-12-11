@@ -1,5 +1,6 @@
 import { computePaymentStatus, computePendingAmount, roundMoney } from '../utils/money';
 import { sanitizeFileName, validateUploadFile } from '../services/storage.service';
+import { isOriginAllowed } from '../app';
 
 describe('Financial & Storage Unit Tests', () => {
   it('calculates currency precision and payment statuses accurately', () => {
@@ -17,5 +18,12 @@ describe('Financial & Storage Unit Tests', () => {
     expect(() => validateUploadFile('application/x-msdownload', 1024)).toThrow();
     expect(() => validateUploadFile('image/png', 0)).toThrow();
     expect(sanitizeFileName('../../evil script?.png')).toBe('evil_script_.png');
+  });
+
+  it('allows native mobile requests without Origin and matches configured wildcard origins', () => {
+    expect(isOriginAllowed(undefined, ['http://localhost:8081'])).toBe(true);
+    expect(isOriginAllowed('http://192.168.1.42:8081', ['http://192.168.*'])).toBe(true);
+    expect(isOriginAllowed('https://anything.example.com', ['*'])).toBe(true);
+    expect(isOriginAllowed('https://evil.example.com', ['http://localhost:8081'])).toBe(false);
   });
 });
